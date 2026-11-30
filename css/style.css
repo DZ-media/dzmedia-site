@@ -42,3 +42,6 @@ footer{padding:36px 0;color:var(--muted);font-size:13px}
 .lb button:hover{opacity:1}
 .lb .x{top:8px;right:12px}.lb .prev{left:8px}.lb .next{right:8px}
 @media (max-width:760px){nav a{margin-left:14px;font-size:12px}.about{grid-template-columns:1fr;gap:28px}section{padding:56px 0}.logo{font-size:13px}}
+.hero-plain{height:auto;min-height:46vh;background:radial-gradient(ellipse at 30% 20%,#23262e 0%,#0e0e0f 70%)}
+.hero-plain .wrap{padding-top:120px}
+.about-plain{grid-template-columns:1fr;max-width:760px}
