@@ -10,7 +10,7 @@
     current = cat==='All'?photos:photos.filter(p=>p.category===cat);
     grid.innerHTML='';
     current.forEach((p,i)=>{const f=document.createElement('figure');const im=document.createElement('img');
-      im.src=p.src;im.alt=p.title||p.category;im.loading='lazy';if(p.w){im.width=p.w;im.height=p.h}
+      im.src=p.thumb||p.src;im.alt=p.title||p.category;im.loading='lazy';if(p.w){im.width=p.w;im.height=p.h}
       f.appendChild(im);f.onclick=()=>open(i);grid.appendChild(f)});
   }
   const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),cap=lb.querySelector('.cap');let idx=0;
