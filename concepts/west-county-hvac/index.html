@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept for West County Heating &amp; Cooling</title>
+<meta name="description" content="A concept website for West County Heating &amp; Cooling in Pacific, MO, made by DZmedia. Not the company's official website.">
+<!-- Concept only: remove this line when the real site launches -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#121826,#eef2fa);--soft:light-dark(#5a6478,#a9b3c7);--blue:#1747a6;--blue2:light-dark(#e9effb,#15213d);--hot:#ff5a1f;--card:light-dark(#ffffff,#141d33);--line:light-dark(#dde3ee,#26324f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:600;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.concept{background:#ffe9a8;color:#3a2a00;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;margin-right:auto;text-decoration:none}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;opacity:.92}
+.stars{display:flex;align-items:center;gap:10px;margin:18px 0 22px;font-weight:600}
+.stars b{font-size:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc p{color:var(--soft);margin:0}
+.svc i{display:block;width:34px;height:6px;border-radius:3px;background:var(--hot);margin-bottom:14px}
+.facts{background:var(--blue2)}
+.facts .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.fact b{display:block;font-size:clamp(34px,4vw,48px);font-weight:800;color:light-dark(var(--blue),#7fa6ff);line-height:1}
+.fact span{color:var(--soft)}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;padding:0;list-style:none}
+.towns li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.towns li.main{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+.rev{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.rev{grid-template-columns:minmax(0,1fr)}}
+.score{background:var(--blue);color:#fff;border-radius:14px;padding:24px}
+.score b{font-size:64px;line-height:1;display:block;font-weight:800}
+.quote{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--soft)}
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+#sent{display:none;background:#fff3cf;color:#3a2a00;border-radius:8px;padding:12px}
+footer{background:#0b1730;color:#cfd8ea;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="concept">Concept for West County Heating &amp; Cooling, made by DZmedia. This is not the company's official website.</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">West County Heating &amp; Cooling</a>
+  <div class="links"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+  <a class="btn hot" href="tel:+16369389282">(636) 938-9282</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Heating and cooling for Pacific homes since 1990</h1>
+    <p>Furnace and AC repair, new system installs, heat pumps, geothermal and ductless mini-splits. Free estimates on existing homes, and financing available.</p>
+    <div class="stars"><b>4.8</b><span>★★★★★<br>188 reviews on Google</span></div>
+    <div class="cta"><a class="btn hot" href="tel:+16369389282">Call (636) 938-9282</a><a class="btn ghost" href="#contact">Request a quote</a></div>
+  </div>
+  <svg viewBox="0 0 520 400" role="img" aria-label="Illustration of a house with a furnace inside and an outdoor AC unit">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5ec4"/><stop offset="1" stop-color="#4f82e0"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#b9c3d4"/></linearGradient>
+    </defs>
+    <rect width="520" height="400" rx="18" fill="url(#sky)"/>
+    <path d="M0 300 Q130 270 260 292 T520 284 V400 H0Z" fill="#2c5bb8" opacity=".7"/>
+    <ellipse cx="250" cy="352" rx="210" ry="16" fill="#0f2f6e" opacity=".45"/>
+    <!-- house -->
+    <path d="M70 180 L210 80 L350 180 V350 H70Z" fill="#f4f6fb"/>
+    <path d="M210 80 L350 180 V350 H300 V200Z" fill="#d9e0ee"/>
+    <path d="M50 190 L210 70 L370 190" fill="none" stroke="#ff5a1f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="96" y="210" width="74" height="60" rx="4" fill="#bfe2ff"/>
+    <path d="M96 210h74v8H96z" fill="#fff" opacity=".7"/>
+    <rect x="214" y="250" width="56" height="100" rx="4" fill="#1747a6"/>
+    <circle cx="260" cy="302" r="4" fill="#ffd2bf"/>
+    <!-- furnace inside window glow -->
+    <rect x="112" y="226" width="22" height="36" rx="3" fill="url(#metal)" stroke="#8b97ad"/>
+    <rect x="117" y="248" width="12" height="8" rx="2" fill="#ff5a1f"/>
+    <!-- warm air waves -->
+    <path d="M150 248 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M162 252 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#ff8a5c" stroke-width="3" stroke-linecap="round"/>
+    <!-- outdoor unit -->
+    <ellipse cx="430" cy="350" rx="66" ry="8" fill="#0f2f6e" opacity=".5"/>
+    <rect x="372" y="250" width="116" height="98" rx="10" fill="url(#metal)"/>
+    <rect x="372" y="250" width="116" height="14" rx="7" fill="#ffffff"/>
+    <circle cx="430" cy="304" r="34" fill="#93a0b8"/>
+    <circle cx="430" cy="304" r="28" fill="#6c7a94"/>
+    <g fill="#c9d2e2"><path d="M430 304 l0 -24 q14 8 0 24Z"/><path d="M430 304 l22 12 q-14 8 -22 -12Z"/><path d="M430 304 l-22 12 q0 -16 22 -12Z"/></g>
+    <circle cx="430" cy="304" r="5" fill="#eef2f8"/>
+    <path d="M372 300 H350" stroke="#9aa6bb" stroke-width="6"/>
+    <!-- cool air -->
+    <path d="M300 130 q20 -6 40 0 t40 0" fill="none" stroke="#bfe6ff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M318 112 q20 -6 40 0 t40 0" fill="none" stroke="#bfe6ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <!-- labels -->
+    <g font-family="Archivo,sans-serif" font-size="14" font-weight="600" fill="#fff">
+      <text x="372" y="238">AC &amp; mini-splits</text>
+    </g>
+  </svg>
+</div></header>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What we do</h2>
+  <p>Repairs, installs and upkeep for homes and businesses around Pacific.</p>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band facts"><div class="wrap">
+  <div class="grid">
+    <div class="fact"><b>Since 1990</b><span>Serving Pacific and the area</span></div>
+    <div class="fact"><b>4.8 ★</b><span>From 188 Google reviews</span></div>
+    <div class="fact"><b>Free</b><span>Estimates on existing homes</span></div>
+    <div class="fact"><b>2 options</b><span>To finance a new system</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="areas"><div class="wrap">
+  <h2>Towns we serve</h2>
+  <p>Based at 420 S 1st St in Pacific, serving Pacific and the surrounding area.</p>
+  <ul class="towns" id="towns"></ul>
+  <p class="note">Town list is a placeholder for this concept. The real list would come from the owner.</p>
+</div></section>
+
+<section class="band facts" id="reviews"><div class="wrap rev">
+  <div class="score"><b>4.8</b>★★★★★<br>188 reviews on Google</div>
+  <div>
+    <h2>What customers say</h2>
+    <div class="grid" style="margin-top:12px" id="quotes"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Get a quote or book service</h2>
+    <p>Call us, or send a few details and we'll get back to you.</p>
+    <p><a class="btn hot" href="tel:+16369389282">(636) 938-9282</a></p>
+    <p>420 S 1st St, Pacific, MO 63069</p>
+  </div>
+  <form id="f">
+    <div class="two">
+      <label>Name<input id="name" autocomplete="name"></label>
+      <label>Phone<input id="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <div class="two">
+      <label>Town<input id="town" autocomplete="address-level2"></label>
+      <label>What do you need?<select id="need"><option>Repair</option><option>New system / replacement</option><option>Maintenance</option><option>Free estimate</option><option>Something else</option></select></label>
+    </div>
+    <label>Details<textarea id="msg" rows="3"></textarea></label>
+    <button class="btn hot" type="submit">Send request</button>
+    <div id="sent" role="status">Concept only: this form doesn't send anything yet.</div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>West County Heating &amp; Cooling</b><br>420 S 1st St, Pacific, MO 63069<br>(636) 938-9282</div>
+  <div>Hours: placeholder, to confirm with the owner</div>
+  <div>Concept by DZmedia.<br>Not the official website.</div>
+</div></footer>
+
+<script>
+{
+  const svcs=[
+    ['Furnace & AC repair','Diagnosis and repair for furnaces, air conditioners and heat pumps.'],
+    ['New system installs','Replacement furnaces, AC and heat pumps, sized for your home.'],
+    ['Maintenance plans','Preventative maintenance to keep systems running and catch problems early.'],
+    ['Geothermal heat pumps','Ground-source heating and cooling systems.'],
+    ['Ductless mini-splits','Comfort for garages, additions and rooms without ductwork.'],
+    ['Air quality','Air cleaning, purification, humidifiers and dehumidifiers.'],
+    ['Radiant & in-floor heat','Radiant heating options for homes and remodels.'],
+    ['Emergency service','Emergency response when your heat or AC goes out.'],
+    ['New construction & remodels','Heating and cooling for new builds and remodels.']
+  ];
+  document.getElementById('svcs').innerHTML=svcs.map(([t,d])=>`<div class="svc"><i></i><h3>${t}</h3><p>${d}</p></div>`).join('');
+  const towns=['Pacific','Eureka','Gray Summit','Villa Ridge','Catawissa','Labadie','Union','Washington','Wildwood'];
+  document.getElementById('towns').innerHTML=towns.map((t,i)=>`<li class="${i?'':'main'}">${t}</li>`).join('');
+  document.getElementById('quotes').innerHTML=[1,2,3].map(n=>`<div class="quote">Placeholder for a real Google review, used only with the owner's permission.</div>`).join('');
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+}
+</script>
+</body>
+</html>
