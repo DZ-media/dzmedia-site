@@ -79,3 +79,10 @@ fieldset label{display:block;position:relative;cursor:pointer;font-weight:600}fi
 @media(max-width:860px){nav{display:none}}
 .check .report:focus-visible{outline:0;box-shadow:none}.check .btn.again{background:none;border-color:#6d7088;color:#fff}.check .btn.again:hover{background:#fff;color:var(--ink)}
 @media(max-width:600px){legend{flex-basis:100%}}
+
+/* Before and after examples */
+.jobs{background:var(--soft)}.jobs article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,64px)}.jobs article>div>p{margin-top:10px}.jobs h3{font-size:30px}
+.shots img{width:100%;border-radius:8px;box-shadow:0 20px 44px -18px #0d0e1480,0 0 0 1px var(--line)}.pair{position:relative;padding-bottom:16%}.pair figure{position:absolute;right:-10px;bottom:0;width:44%}.pair figcaption{position:absolute;left:8px;top:8px;margin:0;background:var(--sun);color:var(--ink);font-weight:700;padding:3px 10px;border-radius:4px}
+.jobs dl{margin:22px 0 0}.m{padding:12px 0;border-top:1px solid #b9bdd0}.m dt{font-size:16px;color:var(--mute)}.m dd{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.m s{font-size:18px;color:var(--mute);text-decoration-thickness:1px}.m b{font:700 28px/1.15 "Saira Semi Condensed",sans-serif}.jobs .src{font-size:14px;color:var(--mute)}.jobs .btn{margin-top:20px}
+@media(min-width:901px){.jobs .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .shots{order:2}.flip .pair figure{right:auto;left:-10px}}
+@media(max-width:900px){.jobs article{grid-template-columns:minmax(0,1fr)}}
