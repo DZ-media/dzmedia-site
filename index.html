@@ -11,24 +11,29 @@
 <meta property="og:url" content="https://dzmedia.com/">
 <meta property="og:title" content="Your website should be winning you customers">
 <meta property="og:description" content="Websites, Google and Yelp cleanup, and photography. Prices start at $499.">
-<meta property="og:image" content="https://dzmedia.com/images/gt500.jpg">
-<meta property="og:image:width" content="620">
-<meta property="og:image:height" content="430">
-<meta property="og:image:alt" content="Shelby GT500 photographed by DZmedia">
+<meta property="og:image" content="https://dzmedia.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DZmedia logo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://dzmedia.com/#org","name":"DZmedia","url":"https://dzmedia.com/","logo":"https://dzmedia.com/images/icon.svg","email":"info@dzmedia.com","description":"Website design, Google Business Profile and listing cleanup, and photography for businesses."},
+{"@type":"Organization","@id":"https://dzmedia.com/#org","name":"DZmedia","url":"https://dzmedia.com/","logo":"https://dzmedia.com/images/logo-512.png","email":"info@dzmedia.com","description":"Website design, Google Business Profile and listing cleanup, and photography for businesses."},
 {"@type":"WebSite","@id":"https://dzmedia.com/#site","name":"DZmedia","url":"https://dzmedia.com/","publisher":{"@id":"https://dzmedia.com/#org"}}
 ]}
 </script>
-<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="images/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Saira+Semi+Condensed:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9acff6e6">
+<link rel="stylesheet" href="css/style.css?v=bb269db8">
+<script>
+// Cover the page for the opening animation, once per visit. If js/opening.js doesn't load, the page opens anyway.
+{const r=document.documentElement,open=()=>{if(!document.querySelector('.opening'))r.classList.remove('intro')};let seen;try{seen=sessionStorage.getItem('dz-opened')}catch(e){}
+if(!seen){r.classList.add('intro');setTimeout(open,3000)}window.dzSkip=open}
+</script>
 </head>
 <body id="top">
-<header><div class="wrap"><a class="logo" href="#top">DZ<b>media</b></a><nav aria-label="Main"><a href="#included">What you get</a><a href="#work">Work</a><a href="#how">How it works</a><a href="#photos">Photos</a><a href="#questions">Questions</a></nav><a class="btn" href="#contact">Free website review</a></div></header>
+<header><div class="wrap"><a class="logo" aria-label="DZmedia home" href="#top"><img src="images/logo.svg" width="64" height="64" alt=""><span>DZ<b>media</b></span></a><nav aria-label="Main"><a href="#included">What you get</a><a href="#work">Work</a><a href="#how">How it works</a><a href="#photos">Photos</a><a href="#questions">Questions</a></nav><a class="btn" href="#contact">Free website review</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div><h1>Your website should be winning you customers</h1><p>I rebuild outdated websites, clean up your Google and Yelp listings, and take the photos too.</p><div class="row"><a class="btn main" href="#contact">Get my free website review</a><a class="btn" href="#included">See what you get</a></div><p class="from">Prices start as low as <b>$499</b></p></div>
 <figure><div class="mock" role="img" aria-label="Sample car shop website shown on a computer and a phone"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="top">Sample Garage<span>Book a visit</span></div><img src="images/gt500.jpg" width="620" height="430" alt=""></div><div class="ph"><div><img src="images/gt500.jpg" width="620" height="430" alt=""><span class="cta">Book a visit</span><small>Open until 6</small></div></div></div><figcaption>Sample design for a made-up shop. The photo is mine.</figcaption></figure></div></section>
@@ -52,7 +57,8 @@
 <section class="band contact" id="contact"><div class="wrap"><div><h2>Get your free website review</h2><p>Tell me where to look. I'll reply with what I'd fix first and what it would cost.</p><ul class="ticks"><li>Free, with no obligation</li><li>A written reply, not a sales call</li><li>Your details stay with me</li></ul><p class="mail"><b>Prefer email?</b><br><a href="mailto:info@dzmedia.com">info@dzmedia.com</a></p></div>
 <form id="form"><label>Your name<input id="f-name" autocomplete="name" required></label><label>Email<input id="f-reach" type="email" autocomplete="email" required></label><label class="full">Business name or website<input id="f-site" required></label><label class="full">What would help most?<select id="f-need"><option>I'm not sure, take a look</option><option>A new website</option><option>Fixing the website I have</option><option>Google and other listings</option><option>Photos</option></select></label><label class="full">Anything else? (optional)<textarea id="f-more" rows="3"></textarea></label><div class="full"><button class="btn main">Get my free review</button><p id="sent" role="status"></p></div></form></div></section>
 </main>
-<footer><div class="wrap"><p>&copy; <span id="yr">2026</span> DZmedia</p><a href="/areas/">Areas I serve</a></div></footer>
+<footer><div class="wrap"><img src="images/logo.svg" width="120" height="120" loading="lazy" alt="DZmedia logo"><p>&copy; <span id="yr">2026</span> DZmedia</p><a href="/areas/">Areas I serve</a></div></footer>
 <dialog id="lb" aria-label="Photo"><img alt=""><p></p><div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="close">Close</button></div></dialog>
+<script src="js/opening.js?v=e9012240" onerror="dzSkip()"></script>
 <script src="js/main.js"></script>
 </body></html>
