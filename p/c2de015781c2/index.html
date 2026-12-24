@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private page from DZmedia</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#0d0e14;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:30rem;padding:32px;box-sizing:border-box}h1{font-size:26px;line-height:1.25;margin:0 0 10px}p{margin:0}a{color:inherit}
+#wait{opacity:0;animation:show .2s .8s forwards}@keyframes show{to{opacity:1}}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main><p id="wait" role="status">Opening…</p>
+<div id="stop" hidden><h1 id="head"></h1><p id="text"></p></div>
+<noscript><h1>This page needs JavaScript</h1><p>Turn it on in your browser settings, then open the link again.</p></noscript></main>
+<script>
+(async function () {
+  "use strict";
+  function stop(head, text) {
+    document.getElementById("wait").hidden = true;
+    document.getElementById("head").textContent = head;
+    document.getElementById("text").innerHTML = text;
+    document.getElementById("stop").hidden = false;
+  }
+  var mail = 'or write to <a href="mailto:info@dzmedia.com">info@dzmedia.com</a> for a new one.';
+  // A full link pasted over a locked page only changes the part after #
+  addEventListener("hashchange", function () { location.reload(); });
+  if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    location.replace("https:" + location.href.slice(5)); return;
+  }
+  var m = /^#([A-Za-z0-9_-]{22})(?:\/([^~]*)(?:~(.*))?)?$/.exec(location.hash);
+  if (!m) return stop("This page is private", "It opens only with the full link. Tap the link in the message you were sent, " + mail);
+  if (!window.crypto || !crypto.subtle) return stop("This browser can’t open the page", "Copy the full link into Safari or Chrome.");
+  var key = m[1], page, anchor, raw;
+  try { page = decodeURIComponent(m[2] || "") || "index.html"; anchor = decodeURIComponent(m[3] || ""); }
+  catch (e) { page = "index.html"; anchor = ""; }
+  try {
+    var res = await fetch("data.bin");
+    if (!res.ok) throw 0;
+    raw = new Uint8Array(await res.arrayBuffer());
+  } catch (e) { return stop("The page didn’t load", "Check your connection, then reload."); }
+  var plain;
+  try {
+    var bits = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/") + "=="), function (c) { return c.charCodeAt(0); });
+    var k = await crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]);
+    plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.subarray(0, 12) }, k, raw.subarray(12)));
+  } catch (e) { return stop("This link doesn’t work", "Part of it may be missing, or it was replaced. Open the link from the message again, " + mail); }
+
+  var size = new DataView(plain.buffer, plain.byteOffset, 4).getUint32(0);
+  var files = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + size)));
+  var start = 4 + size, made = {};
+  function bytes(p) { return plain.subarray(start + files[p].at, start + files[p].at + files[p].len); }
+  function text(p) {
+    return new TextDecoder().decode(bytes(p)).replace(/@@LK([AP]):([^@]*)@@/g, function (_, kind, v) {
+      return kind === "A" ? asset(v) : location.pathname + "#" + key + "/" + v;
+    });
+  }
+  function asset(p) {
+    if (made[p]) return made[p];
+    made[p] = "about:blank"; // guards against files that name each other
+    return (made[p] = URL.createObjectURL(new Blob([files[p].text ? text(p) : bytes(p)], { type: files[p].type })));
+  }
+  if (!files[page] || !files[page].page) { page = "index.html"; anchor = ""; }
+
+  // Runs inside the opened page: keeps the key in the address and handles links
+  function helper(key, page, anchor) {
+    function full(a) { return "#" + key + "/" + page + (a ? "~" + encodeURIComponent(a) : ""); }
+    function go(a, soft) {
+      var el = a && a !== "top" ? document.getElementById(a) : null;
+      if (el) { el.scrollIntoView(); if (soft) el.focus({ preventScroll: true }); }
+      else if (!a || a === "top") scrollTo(0, 0);
+    }
+    window.__lk = { get hash() { return anchor ? "#" + anchor : ""; }, set hash(v) { anchor = String(v).replace(/^#/, ""); go(anchor); } };
+    addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); anchor = decodeURIComponent(a.getAttribute("href").slice(1));
+      history.replaceState(history.state, "", full(anchor)); go(anchor, true);
+    });
+    addEventListener("hashchange", function () {
+      var h = location.hash;
+      if (h.indexOf("#" + key) === 0) {
+        var r = h.slice(key.length + 2).split("~");
+        if ((r[0] || "index.html") !== page) return location.reload();
+        anchor = decodeURIComponent(r[1] || ""); go(anchor);
+      } else if (/^#[A-Za-z0-9_-]{22}(\/|$)/.test(h)) location.reload();
+      else { anchor = decodeURIComponent(h.slice(1)); history.replaceState(null, "", full(anchor)); go(anchor); }
+    });
+    if (anchor) addEventListener("load", function () { go(anchor); });
+  }
+  var args = [key, page, anchor].map(function (v) { return JSON.stringify(v).replace(/</g, "\\u003c"); }).join(",");
+  var tag = "<script>(" + helper + ")(" + args + ")<\/script>";
+  var html = text(page), done = false;
+  html = html.replace(/<head(\s[^>]*)?>/i, function (h) { done = true; return h + tag; });
+  if (!done) html = html.replace(/^(\s*<!doctype[^>]*>)?/i, function (d) { return d + tag; });
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</body>
+</html>
