@@ -95,3 +95,7 @@ fieldset label{display:block;position:relative;cursor:pointer;font-weight:600}fi
 .opening svg{width:min(82vw,76vh,600px);height:auto;opacity:0;will-change:transform}
 .opened body::before{content:none}.opened .opening{pointer-events:none}.opened header .logo img{visibility:hidden}
 @keyframes uncover{to{opacity:0;visibility:hidden}}
+
+/* Legal pages and footer small print */
+footer small{flex-basis:100%}.fine{margin-top:12px;font-size:14px}
+.legal .wrap{max-width:760px}.legal h2{font-size:28px;margin-top:40px}.legal p,.legal ul{margin-top:12px}.legal li{margin:8px 0 0 22px;list-style:disc}
