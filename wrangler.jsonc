@@ -3,6 +3,7 @@
 	"name": "dzmedia-site",
 	"compatibility_date": "2026-12-17",
 	"workers_dev": true,
+	"routes": [{ "pattern": "dzmedia.com/*", "zone_name": "dzmedia.com" }],
 	"preview_urls": false,
 	"assets": {
 		"directory": "./",
