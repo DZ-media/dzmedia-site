@@ -1,0 +1,10 @@
+# Files in this folder that Cloudflare should not publish
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+node_modules
+CNAME
+wrangler.jsonc
