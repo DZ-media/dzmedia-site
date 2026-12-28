@@ -49,7 +49,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 dialog{border:0;padding:0;background:none;color:#fff;max-width:min(94vw,900px)}dialog::backdrop{background:#08090df2}
 dialog img{max-height:76vh;width:auto;margin:0 auto}dialog p{text-align:center;margin:12px auto}dialog .row{justify-content:center}dialog .btn{border-color:#fff;color:#fff}
 
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}.about p{margin-top:16px}.about img{width:100%}
+.about .wrap>div{max-width:760px}.about p{margin-top:16px}.about img{width:100%}
 .contact{background:var(--red);color:#fff}.contact .ticks li::before{border-color:#fff}.contact .btn.main:hover{background:#fff;color:var(--ink)}.contact :focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--ink)}.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
 .contact dl{margin:26px 0 0;display:grid;gap:14px}.contact dt{font-weight:700}.contact dd{margin:0}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.full{grid-column:1/-1}label{display:grid;gap:6px;font-weight:600;font-size:16px}
