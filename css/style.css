@@ -99,3 +99,10 @@ fieldset label{display:block;position:relative;cursor:pointer;font-weight:600}fi
 /* Legal pages and footer small print */
 footer small{flex-basis:100%}.fine{margin-top:12px;font-size:14px}
 .legal .wrap{max-width:760px}.legal h2{font-size:28px;margin-top:40px}.legal p,.legal ul{margin-top:12px}.legal li{margin:8px 0 0 22px;list-style:disc}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:26px 24px}
+.plan .cost{margin:6px 0 14px;font-weight:600}
+.plan .cost b{margin-right:6px;font:700 64px/1 "Saira Semi Condensed",sans-serif}
+.plan .soon{margin:0 0 14px;font-weight:700;color:#b3131d}
+.plan .ticks{margin:0}
+@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
