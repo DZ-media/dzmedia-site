@@ -7,6 +7,16 @@
 <meta name="description" content="Family-owned excavation, grading, drainage, septic and land clearing in Pacific, MO and Franklin County. Request an estimate online or call (314) 753-3491.">
 <!-- Concept only: remove this line when the real site launches -->
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DZmedia">
+<meta property="og:url" content="https://dzmedia.com/concepts/aka-earthworks/">
+<meta property="og:title" content="Concept for AKA Earthworks">
+<meta property="og:description" content="A website concept by DZmedia. Not the company’s official website.">
+<meta property="og:image" content="https://dzmedia.com/concepts/aka-earthworks/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Concept home page for AKA Earthworks">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +40,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:88px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,5.6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:25px}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%}
@@ -41,7 +51,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--cone);outline-offset:3px}
 .note{background:#1d1e19;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
 header{position:sticky;top:0;z-index:9;background:#fff;color:#1d1e19;border-bottom:1px solid #d6d7cf}
-header .wrap{display:flex;align-items:center;gap:26px;padding:8px max(5vw,16px);max-width:1360px}
+header .wrap{display:flex;align-items:center;gap:26px;padding:8px max(5vw,16px,(100% - 1240px)/2);max-width:none}
 header img{width:62px;height:auto}nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline}
 header .btn{min-height:44px;padding:0 18px;white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--olive);color:#fff}
@@ -49,8 +59,8 @@ header .btn{min-height:44px;padding:0 18px;white-space:nowrap}
 .hero p{font-size:19px;margin:18px 0 28px;color:#e8e9de;max-width:40ch}
 .hero img{width:100%;height:100%;min-height:340px;max-height:660px;object-fit:cover;object-position:35% 60%}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff}
-.facts div{padding:20px 5vw;border-left:1px solid #ffffff26}.facts div:first-child{border:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;padding:0 max(5vw,16px,(100% - 1240px)/2);background:var(--deep);color:#fff}
+.facts div{padding:20px 0}
 .facts b{display:block;font:700 25px/1.1 "Barlow Condensed",Arial,sans-serif}
 .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:34px}
 .svcs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;margin-bottom:14px}.svcs p{color:var(--mute);margin-top:6px}
@@ -77,7 +87,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:6
 footer{background:#1d1e19;color:#fff}footer .wrap{display:flex;flex-wrap:wrap;gap:18px 60px;justify-content:space-between}footer p{color:#c9cbbf}
 @media(max-width:900px){nav{display:none}header .btn{margin-left:auto}.svcs,.rig{grid-template-columns:repeat(2,minmax(0,1fr))}.work figure,.work .w{grid-column:span 6}}
 @media(max-width:680px){.hero,.snow,.book .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero img{order:-1;min-height:0;height:270px}.hero>div{padding:32px max(5vw,16px) 40px}
-.svcs,.rig{grid-template-columns:minmax(0,1fr)}.svcs img{aspect-ratio:16/10}.work figure,.work .w{grid-column:span 12}.work img,.rig img{height:250px}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border:0;border-top:1px solid #ffffff26;padding:14px max(5vw,16px)}}
+.svcs,.rig{grid-template-columns:minmax(0,1fr)}.svcs img{aspect-ratio:16/10}.work figure,.work .w{grid-column:span 12}.work img,.rig img{height:250px}.facts{grid-template-columns:minmax(0,1fr)}.facts div{padding:14px 0}.facts div+div{border-top:1px solid #ffffff26}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Logo intro: starts once the page is on screen (.go); the 5s fallback clears it if the script never runs */
 #intro{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;pointer-events:none;animation:lift .5s ease 5s both}

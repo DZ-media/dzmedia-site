@@ -1,7 +1,7 @@
 :root{color-scheme:light;--studio:#8f91a7;--pale:#d5d8e7;--ink:#0d0e14;--paper:#fff;--soft:#eef0f6;--mute:#50536a;--line:#cfd2e0;--red:#e5202b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 h1,h2,h3,.logo,.price{font-family:"Saira Semi Condensed","Instrument Sans",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:23px}
 p{margin:0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%;height:auto}ul,ol{margin:0;padding:0;list-style:none}
@@ -12,12 +12,12 @@ p{margin:0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%;heigh
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--red)}
 
 header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
-header .wrap{display:flex;align-items:center;gap:26px;min-height:76px;padding:0 max(5vw,16px);max-width:none}
+header .wrap{display:flex;align-items:center;gap:26px;min-height:76px;padding:0 max(5vw,16px,(100% - 1240px)/2);max-width:none}
 .logo{display:flex;align-items:center;gap:12px;font-size:25px;text-decoration:none;margin-right:auto}.logo img{width:64px;height:64px;flex:none}.logo b{color:var(--red);font-weight:700}
 nav{display:flex;gap:6px}nav a,header .btn{white-space:nowrap}nav a{padding:11px 10px;text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
 header .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}header .btn:not(:hover){background:var(--red);border-color:var(--red);color:#fff;min-height:44px;padding:6px 18px}
 
-.hero{background:linear-gradient(#83859b,#9b9db3 48%,#d3d6e5 86%,#c3c7d9);overflow:hidden}
+.hero{background:linear-gradient(#83859b 0%,#86889e 7%,#898ba1 14%,#8c8ea5 21%,#9092a8 29%,#9395ab 36%,#9799b0 43%,#9d9fb5 50%,#a7a9be 57%,#b5b7cb 64%,#c3c6d7 71%,#ced1e1 79%,#d3d6e5 86%,#cdd1e1 93%,#c3c7d9 100%);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,4vw,60px);padding:clamp(32px,4vw,60px) 0}.hero{padding-inline:max(5vw,16px)}.hero .win{background:var(--ink);color:#fff}.hero .win img{width:100%}.hero .mock .top span,.hero .ph .cta{background:var(--red);color:#fff}.hero .ph img{aspect-ratio:1/1;object-fit:cover}.hero .ph small{color:var(--ink)}.hero figcaption{color:var(--ink)}.hero p.from{margin:20px 0 0}.from b{font:700 26px "Saira Semi Condensed",sans-serif;vertical-align:-2px}
 .hero p{font-size:19px;margin:18px 0 26px;max-width:36ch}
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -88,17 +88,18 @@ fieldset label{display:block;position:relative;cursor:pointer;font-weight:600}fi
 @media(max-width:900px){.jobs article{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:480px){.logo span{display:none}}
+@media(max-width:350px){.btn{padding-inline:14px;font-size:15px}}
 
 /* Opening animation (js/opening.js). The cover fades by itself after a few seconds even if the script never runs. */
 .intro body::before{content:"";position:fixed;inset:0;z-index:90;background:var(--ink);animation:uncover .4s 5s forwards}
 .opening{position:fixed;inset:0;z-index:91;display:grid;place-items:center;background:var(--ink);cursor:pointer}
-.opening svg{width:min(82vw,76vh,600px);height:auto;opacity:0;will-change:transform}
+.opening svg{width:min(82vw,76svh,600px);height:auto;opacity:0;will-change:transform}
 .opened body::before{content:none}.opened .opening{pointer-events:none}.opened header .logo img{visibility:hidden}
 @keyframes uncover{to{opacity:0;visibility:hidden}}
 
 /* Legal pages and footer small print */
 footer small{flex-basis:100%}.fine{margin-top:12px;font-size:14px}
-.legal .wrap{max-width:760px}.legal h2{font-size:28px;margin-top:40px}.legal p,.legal ul{margin-top:12px}.legal li{margin:8px 0 0 22px;list-style:disc}
+.legal .wrap>*{max-width:760px}.legal h2{font-size:28px;margin-top:40px}.legal p,.legal ul{margin-top:12px}.legal li{margin:8px 0 0 22px;list-style:disc}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .plan{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:26px 24px}
 .plan .cost{margin:6px 0 14px;font-weight:600}

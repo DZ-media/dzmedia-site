@@ -483,3 +483,20 @@ body::before { opacity: .035; mix-blend-mode: multiply; }
 .fav:nth-child(2n) a::after { animation-delay: -.66s; }
 .fav:nth-child(3n) a::after { animation-delay: -1.33s; }
 .fav a:hover::after { animation: none; opacity: 0; }
+
+/* =========================================================
+   v8: finishing pass. One undertone for the light text and grays, shadows tinted to the
+   green page, fades that ease out instead of stopping, long words wrap
+   ========================================================= */
+:root { --text: #f2f2ed; }
+body { overflow-wrap: break-word; background:
+  radial-gradient(900px 500px at 85% -5%, rgba(255,255,255,0.550) 0%,rgba(255,255,255,0.407) 14%,rgba(255,255,255,0.297) 24%,rgba(255,255,255,0.209) 34%,rgba(255,255,255,0.154) 41%,rgba(255,255,255,0.105) 47%,rgba(255,255,255,0.072) 53%,rgba(255,255,255,0.041) 58%,rgba(255,255,255,0.022) 62%,rgba(255,255,255,0.011) 66%,rgba(255,255,255,0.004) 68%,rgba(255,255,255,0.001) 71%,rgba(255,255,255,0.000) 72%),
+  radial-gradient(700px 600px at -10% 50%, rgba(111,191,124,0.180) 0%,rgba(111,191,124,0.133) 14%,rgba(111,191,124,0.097) 24%,rgba(111,191,124,0.068) 34%,rgba(111,191,124,0.050) 41%,rgba(111,191,124,0.034) 47%,rgba(111,191,124,0.023) 53%,rgba(111,191,124,0.013) 58%,rgba(111,191,124,0.007) 62%,rgba(111,191,124,0.004) 66%,rgba(111,191,124,0.001) 68%,rgba(111,191,124,0.000) 71%,rgba(111,191,124,0.000) 72%),
+  var(--page); }
+.hero::before { background: radial-gradient(closest-side, rgba(232,166,64,0.220) 0%,rgba(232,166,64,0.163) 19%,rgba(232,166,64,0.119) 34%,rgba(232,166,64,0.084) 47%,rgba(232,166,64,0.062) 57%,rgba(232,166,64,0.042) 65%,rgba(232,166,64,0.029) 73%,rgba(232,166,64,0.017) 80%,rgba(232,166,64,0.009) 86%,rgba(232,166,64,0.004) 91%,rgba(232,166,64,0.002) 95%,rgba(232,166,64,0.000) 98%,rgba(232,166,64,0.000) 100%); }
+.copyright, .search input::placeholder { color: #92928a; }
+.info-card, .drink-card, .map-card, .menu-notes { box-shadow: 0 14px 28px -16px rgba(18,48,26,.6); }
+.fav a, .press-list a, .contact-card { box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 14px 28px -12px rgba(18,48,26,.55), 0 4px 10px -4px rgba(18,48,26,.35); }
+.fav a:hover, .press-list a:hover, .contact-card:hover { box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 24px 40px -14px rgba(18,48,26,.6), 0 8px 16px -6px rgba(18,48,26,.4); }
+.split-img { box-shadow: 0 30px 60px -30px rgba(18,48,26,.8), 0 0 0 1px rgba(18,48,26,.25); }
+
