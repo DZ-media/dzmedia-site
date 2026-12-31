@@ -97,9 +97,16 @@ main{max-width:30rem;padding:32px;box-sizing:border-box}h1{font-size:26px;line-h
     }, true);
     window.__lk = { get hash() { return anchor ? "#" + anchor : ""; }, set hash(v) { anchor = String(v).replace(/^#/, ""); go(anchor); } };
     addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var a = e.target.closest && e.target.closest("a[href]");
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); anchor = decodeURIComponent(a.getAttribute("href").slice(1));
+      var h = a.getAttribute("href"), own = location.pathname + "#" + key + "/";
+      if (h.indexOf(own) === 0) { // a link to the page already open: the browser would do nothing
+        var r = h.slice(own.length).split("~");
+        if ((r[0] || "index.html") !== page) return;
+        h = "#" + (r[1] || "top");
+      }
+      if (h[0] !== "#") return;
+      e.preventDefault(); anchor = decodeURIComponent(h.slice(1));
       history.replaceState(history.state, "", full(anchor)); go(anchor, true);
     });
     addEventListener("hashchange", function () {
