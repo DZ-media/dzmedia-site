@@ -311,12 +311,13 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
   background: radial-gradient(ellipse at 50% 45%, #2a2018 0%, #120d0a 60%, #0b0806 100%);
   animation: splashOut .75s ease 2.05s forwards; }
 .intro:not(.intro-done) body { overflow: hidden; }
-.intro-inner { display: grid; justify-items: center; gap: 18px; text-align: center; }
-.intro-logo { width: clamp(170px, 34vw, 280px); opacity: 0; animation: logoIn 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards; filter: drop-shadow(0 0 40px rgba(232,166,64,.25)); }
+.intro-inner { display: grid; justify-items: center; gap: 18px; text-align: center; position: relative; }
+.intro-inner::before { content: ""; position: absolute; inset: -60px -80px -20px; background: radial-gradient(closest-side, rgba(232,166,64,.13), transparent); opacity: 0; animation: fadeIn 1s ease .5s forwards; }
+.intro-logo { width: clamp(170px, 34vw, 280px); opacity: 0; animation: logoIn 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards; position: relative; } /* no blur or drop-shadow here: iPhones draw a white square */
 .intro-rule { width: 0; height: 2px; background: var(--accent); animation: ruleIn .8s ease .9s forwards; }
 .intro-est { margin: 0; opacity: 0; font: 600 .85rem/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); animation: fadeIn .7s ease 1.15s forwards; }
 .intro-done .intro-splash { animation: splashOut .4s ease forwards !important; }
-@keyframes logoIn { from { opacity: 0; transform: scale(.94); filter: blur(8px) drop-shadow(0 0 0 transparent); } to { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 0 40px rgba(232,166,64,.25)); } }
+@keyframes logoIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes ruleIn { to { width: 140px; } }
 @keyframes fadeIn { to { opacity: 1; } }
 @keyframes splashOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
