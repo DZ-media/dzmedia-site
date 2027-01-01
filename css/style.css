@@ -107,3 +107,7 @@ footer small{flex-basis:100%}.fine{margin-top:12px;font-size:14px}
 .plan .soon{margin:0 0 14px;font-weight:700;color:#b3131d}
 .plan .ticks{margin:0}
 @media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* Customer sign in: beside the red button on wide screens, in a slim line above it on smaller ones (that line scrolls away) */
+.signin{white-space:nowrap;text-decoration:none;font-size:16px;padding:11px 0}.signin:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
+@media(max-width:1100px){header{top:-36px;padding-top:36px}header .signin{position:absolute;top:0;right:max(5vw,16px);padding:10px 0 2px;line-height:24px}}
